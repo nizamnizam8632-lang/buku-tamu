@@ -75,7 +75,8 @@
                                             <td>
                                                 <div class="btn-group" role="group">
                                                     <a class="btn btn-success btn-sm" href="edit-tamu.php?id=<?= $tamu['id_tamu'] ?>">Ubah</a>
-                                                    <button class="btn btn-danger btn-sm" type="button">Hapus</button>
+                                                    <a class="btn btn-danger btn-sm" href="hapus-tamu.php?id=<?= $tamu['id_tamu'] ?>" 
+                                                    onclick="return confirm('Apakah anda yakin ingin menghapus data ini?')">Hapus</a>
                                                 </div>
                                             </td>
 
