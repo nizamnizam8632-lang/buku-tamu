@@ -74,7 +74,7 @@
                                             <td><?= $tamu['kepentingan'] ?></td>
                                             <td>
                                                 <div class="btn-group" role="group">
-                                                    <button class="btn btn-success btn-sm" type="button">Ubah</button>
+                                                    <a class="btn btn-success btn-sm" href="edit-tamu.php?id=<?= $tamu['id_tamu'] ?>">Ubah</a>
                                                     <button class="btn btn-danger btn-sm" type="button">Hapus</button>
                                                 </div>
                                             </td>
