@@ -23,24 +23,39 @@ include_once('koneksi.php');
         </div>
 
         
+             <?php
+        // jika ada tombol simpan
+        if (isset($_POST['simpan'])) {
+            if (tambah_user($_POST) > 0) {
+        ?>
+                <div class="alert alert-success" role="alert">
+                    Data berhasil disimpan!
+                </div>
             <?php
-            // jika ada tombol simpan
-            if (isset($_POST['simpan'])) {
-                if (tambah_user($_POST) > 0) {
+            } else {
             ?>
+                <div class="alert alert-danger" role="alert">
+                    Data gagal disimpan!
+                </div>
+            <?php
+            }
+            } else if (isset($_POST['ganti_password'])) {
+                if (ganti_password($_POST) > 0) {
+                ?>
                     <div class="alert alert-success" role="alert">
-                        Data berhasil disimpan!
+                        Password berhasil diubah!
                     </div>
-            <?php
+                <?php
                 } else {
-            ?>
+                ?>
                     <div class="alert alert-danger" role="alert">
-                        Data gagal disimpan!
+                        Password gagal diubah!
                     </div>
             <?php
                 }
             }
             ?>
+            
 
         <div class="card-body">
             <div class="table-responsive">
@@ -68,6 +83,9 @@ include_once('koneksi.php');
                                 <td><?= $user['username'] ?></td>
                                 <td><?= $user['user_role'] ?></td>
                                 <td>
+                                    <button type="button" class="btn btn-info btn-icon-split" data-toggle="modal" data-target="#gantiPassword" data-id="<?= $user['id_user']?>">
+                                        <span class="text">Ganti Password</span>
+                                    </button>
                                     <a class="btn btn-success" href="edit-user.php?id=<?= $user['id_user'] ?>">Ubah</a>
                                     <a onclick="confirm('Apakah anda yakin ingin menghapus data ini?')" class="btn btn-danger"
                                         href="hapus-user.php?id=<?= $user['id_user'] ?>">Hapus</a>
@@ -152,6 +170,34 @@ $kodeuser = $huruf . sprintf("%02s", $urutan);
                 </div>
             </form>
 
+        </div>
+    </div>
+</div>
+<!-- Modal Ganti Password -->
+<div class="modal fade" id="gantiPassword" tabindex="-1" aria-labelledby="gantiPasswordLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="gantiPasswordLabel">Ganti Password</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form method="post" action="">
+                    <input type="hidden" name="id_user" id="id_user">
+                    <div class="form-group row">
+                        <label for="password" class="col-sm-4 col-form-label">Password Baru</label>
+                        <div class="col-sm-7">
+                            <input type="password" class="form-control" id="password" name="password">
+                        </div>
+                    </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Keluar</button>
+                <button type="submit" name="ganti_password" class="btn btn-primary">Simpan</button>
+            </div>
+                </form>
         </div>
     </div>
 </div>
