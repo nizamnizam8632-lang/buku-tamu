@@ -120,7 +120,7 @@ $kodeTamu = $huruf . sprintf("%03s", $urutan);
         </button>
       </div>
 
-      <form method="post" action="proses_tamu.php">
+      <form method="post" action="">
         <div class="modal-body">
           <!-- Hidden ID -->
           <input type="hidden" name="id_tamu" id="id_tamu" value="<?php echo $kodeTamu; ?>">
