@@ -1,0 +1,13 @@
+{
+    "name": "nizamm/buku-tamu",
+    "description": "belajar membuat apk buku tamu",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "Nizamm\\BukuTamu\\": "src/"
+        }
+    },
+    "require": {
+        "phpoffice/phpspreadsheet": "*"
+    }
+}
