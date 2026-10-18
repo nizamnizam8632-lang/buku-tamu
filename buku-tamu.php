@@ -130,7 +130,7 @@ $kodeTamu = $huruf . sprintf("%03s", $urutan);
         </button>
       </div>
 
-      <form method="post" action="">
+      <form method="post" action="" enctype="multipart/form-data">
         <div class="modal-body">
           <!-- Hidden ID -->
           <input type="hidden" name="id_tamu" id="id_tamu" value="<?php echo $kodeTamu; ?>">
@@ -174,6 +174,14 @@ $kodeTamu = $huruf . sprintf("%03s", $urutan);
               <input type="text" class="form-control" id="kepentingan" name="kepentingan" required>
             </div>
           </div>
+          <div class="form-group row">
+            <label for="gambar" class="col-sm-3 col-form-label">Unggah Foto</label>
+            <div class="custom-file col-sm-8">
+              <input type="file" class="custom-file-input" id="gambar" name="gambar">
+              <label class="custom-file-label" for="gambar">Choose file</label>
+            </div>
+          </div>
+
         </div>
 
         <div class="modal-footer">
