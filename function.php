@@ -42,6 +42,44 @@ function tambah_tamu($data)
     return mysqli_affected_rows($koneksi);
 }
 
+// function ubah data tamu
+// function ubah data tamu + gambar
+function ubah_tamu($data)
+{
+    global $koneksi;
+
+    $id          = htmlspecialchars($data["id_tamu"]);
+    $nama_tamu   = htmlspecialchars($data["nama_tamu"]);
+    $alamat      = htmlspecialchars($data["alamat"]);
+    $no_hp       = htmlspecialchars($data["no_hp"]);
+    $bertemu     = htmlspecialchars($data["bertemu"]);
+    $kepentingan = htmlspecialchars($data["kepentingan"]);
+
+    // ambil nama file lama
+    $gambarLama  = htmlspecialchars($data["gambarLama"]);
+
+    // cek apakah user upload file baru
+    if ($_FILES['gambar']['error'] === 4) {
+        $gambar = $gambarLama; // tidak ada file baru, pakai yang lama
+    } else {
+        $gambar = uploadGambar(); // fungsi uploadGambar() untuk handle move_uploaded_file
+    }
+
+    $query = "UPDATE buku_tamu SET
+                nama_tamu   = '$nama_tamu',
+                alamat      = '$alamat',
+                no_hp       = '$no_hp',
+                bertemu     = '$bertemu',
+                kepentingan = '$kepentingan',
+                gambar      = '$gambar'
+              WHERE id_tamu = '$id'";
+
+    mysqli_query($koneksi, $query);
+
+    return mysqli_affected_rows($koneksi);
+}
+
+
 // function hapus data tamu
 function hapus_tamu($id) {
     global $koneksi;
